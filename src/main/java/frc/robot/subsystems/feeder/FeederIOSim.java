@@ -10,39 +10,39 @@ import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.wpilibj.simulation.DCMotorSim;
 
 public class FeederIOSim extends FeederIO {
-  private final DCMotorSim feederSimMotor;
+//   private final DCMotorSim feederSimMotor;
 
-  /** Creates a new IndexerIOSim. */
-  public FeederIOSim() {
-    feederSimMotor =
-        new DCMotorSim(
-            LinearSystemId.createDCMotorSystem(
-                DCMotor.getKrakenX60Foc(1),
-                FeederConstants.feederMOI,
-                FeederConstants.feederGearRatio),
-            DCMotor.getKrakenX60Foc(1));
-  }
+//   /** Creates a new IndexerIOSim. */
+//   public FeederIOSim() {
+//     feederSimMotor =
+//         new DCMotorSim(
+//             LinearSystemId.createDCMotorSystem(
+//                 DCMotor.getKrakenX60Foc(1),
+//                 FeederConstants.feederMOI,
+//                 FeederConstants.feederGearRatio),
+//             DCMotor.getKrakenX60Foc(1));
+//   }
 
-  @Override
-  public void updateInputs() {
-    feederSimMotor.update(0.02);
+//   @Override
+//   public void updateInputs() {
+//     feederSimMotor.update(0.02);
 
-    super.RPS = feederSimMotor.getAngularVelocityRPM() / 60.0; // converting minutes to seconds
-    super.tempCelsius = 25.0;
+//     super.RPS = feederSimMotor.getAngularVelocityRPM() / 60.0; // converting minutes to seconds
+//     super.tempCelsius = 25.0;
 
-    DogLog.log("Feeder/RPS", super.RPS);
-    DogLog.log("Feeder/TargetRPS", super.targetRPS);
-    DogLog.log("Feeder/Temperature", super.tempCelsius);
-  }
+//     DogLog.log("Feeder/RPS", super.RPS);
+//     DogLog.log("Feeder/TargetRPS", super.targetRPS);
+//     DogLog.log("Feeder/Temperature", super.tempCelsius);
+//   }
 
-  @Override
-  public void stopFeeder() {
-    feederSimMotor.setInputVoltage(0);
-  }
+//   @Override
+//   public void stopFeeder() {
+//     feederSimMotor.setInputVoltage(0);
+//   }
 
-  @Override
-  public void setFeederVelocity(double RPS) {
-    super.targetRPS = RPS;
-    feederSimMotor.setAngularVelocity(RPS);
-  }
+//   @Override
+//   public void setFeederVelocity(double RPS) {
+//     super.targetRPS = RPS;
+//     feederSimMotor.setAngularVelocity(RPS);
+//   }
 }
